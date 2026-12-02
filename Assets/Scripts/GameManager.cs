@@ -8,7 +8,8 @@ public class GameManager : SingletonBehaviour<GameManager>
   
     public TMP_Text deliveriesText; 
      public TMP_Text attemptsText; 
-     public TMP_Text statusText; 
+     public TMP_Text statusText;
+    public GameObject GameOverGroup;
   
     private int currentScore = 0; 
      private int currentAttempts; 
@@ -76,7 +77,9 @@ public class GameManager : SingletonBehaviour<GameManager>
 
         if (statusText != null)
             statusText.text = 
-             "YOU WIN!"; 
+             "YOU WIN!";
+
+        if (GameOverGroup != null) GameOverGroup.SetActive(true);
      } 
   
     void LoseGame() 
@@ -85,6 +88,8 @@ public class GameManager : SingletonBehaviour<GameManager>
 
         if (statusText != null)
             statusText.text = 
-             "GAME OVER"; 
-     } 
+             "GAME OVER";
+
+        if (GameOverGroup != null) GameOverGroup.SetActive(true);
+    } 
  } 

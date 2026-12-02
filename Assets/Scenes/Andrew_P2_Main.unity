@@ -3427,6 +3427,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1259418943}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1274294945 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 644609767685155372, guid: df43cc0f6ece00789991c72774182ab6, type: 3}
+  m_PrefabInstance: {fileID: 1871959805}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1332542215
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4760,13 +4765,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 644609767685155372, guid: df43cc0f6ece00789991c72774182ab6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1871959807}
   m_SourcePrefab: {fileID: 100100000, guid: df43cc0f6ece00789991c72774182ab6, type: 3}
 --- !u!4 &1871959806 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6923760360937317067, guid: df43cc0f6ece00789991c72774182ab6, type: 3}
   m_PrefabInstance: {fileID: 1871959805}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1871959807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1274294945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee043f3c0a4cf284e989d82952370613, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSprint
+  normalSpeed: 5
+  sprintSpeed: 10
 --- !u!1 &1882992961
 GameObject:
   m_ObjectHideFlags: 0

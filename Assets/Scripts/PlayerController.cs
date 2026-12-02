@@ -16,6 +16,7 @@ public class PlayerController : MonoBehaviour
     } 
 
     public Transform resetPoint;      // where this player is sent when a hazard resets them
+    internal object gameManager;
 
     // Teleport the player to its reset point and stop all motion.
     public void ResetToPoint()
@@ -59,38 +60,46 @@ void Update()
     }
 
     void FixedUpdate()
- {
-     if (!GameManager.instance.isPlaying)
-         return;
-
-    Vector3 movement =
-         new Vector3(
-             moveInput.x,
-             0f,
-             moveInput.y
-         );
-
-    // Make input relative to the camera's facing so W always moves "into" the screen.
-    if (Camera.main != null)
     {
-        float camYaw = Camera.main.transform.eulerAngles.y;
-        movement = Quaternion.Euler(0f, camYaw, 0f) * movement;
+        if (!GameManager.instance.isPlaying)
+            return;
+
+        // Prevent division by zero if the game is paused (timeScale == 0)
+        if (Time.timeScale <= 0f)
+            return;
+
+        // Declare and initialize 'movement' before using it
+        Vector3 movement = new Vector3(moveInput.x, 0f, moveInput.y).normalized;
+
+        // Make input relative to the camera's facing so W always moves "into" the screen.
+        if (Camera.main != null)
+        {
+            float camYaw = Camera.main.transform.eulerAngles.y;
+            movement = Quaternion.Euler(0f, camYaw, 0f) * movement;
+        }
+
+        movement = movement.normalized;
+
+        float timeCompensation = 1f / Time.timeScale;
+        float unscaledFixedDelta = Time.fixedDeltaTime * timeCompensation;
+
+        Vector3 v = rb.linearVelocity;
+
+        // Normalize current horizontal velocity back to regular speed space
+        Vector3 flat = new Vector3(v.x, 0f, v.z) / timeCompensation;
+
+        if (movement.sqrMagnitude > 0f)
+            flat = Vector3.MoveTowards(
+                flat, movement * moveSpeed,
+                acceleration * unscaledFixedDelta);
+        else
+            flat = Vector3.MoveTowards(
+                flat, Vector3.zero,
+                friction * unscaledFixedDelta);
+
+        // Scale the horizontal velocity back up to counteract slow-mo
+        flat *= timeCompensation;
+
+        rb.linearVelocity = new Vector3(flat.x, v.y, flat.z);
     }
-
-    movement = movement.normalized;
-
-    Vector3 v = rb.linearVelocity;
-     Vector3 flat = new Vector3(v.x, 0f, v.z);
-
-    if (movement.sqrMagnitude > 0f)
-         flat = Vector3.MoveTowards(
-             flat, movement * moveSpeed,
-             acceleration * Time.fixedDeltaTime);
-     else
-         flat = Vector3.MoveTowards(
-             flat, Vector3.zero,
-             friction * Time.fixedDeltaTime);
-
-    rb.linearVelocity = new Vector3(flat.x, v.y, flat.z);
- }
 } 
